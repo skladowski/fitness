@@ -7,9 +7,9 @@ import { GoalCard } from "../../components/Goal/GoalCard";
 import { activities } from "../../constant/activities";
 import { goalConfig } from "../../constant/goalConfig";
 import { useState, useContext } from "react";
-import { goalContext } from "../../context/goalContext";
+import { GoalContext } from "../../context/GoalContext";
 export function GoalsPage() {
-  const { goal, setGoal } = useContext(goalContext);
+  const { goal, setGoal } = useContext(GoalContext);
   const [draftGoals, setDraftGoals] = useState(goal);
   function handleGoalChange(type, newValue) {
     setDraftGoals({ ...draftGoals, [type]: newValue });

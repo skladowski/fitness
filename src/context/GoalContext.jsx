@@ -1,2 +1,2 @@
 import { createContext } from "react";
-export const goalContext = createContext();
+export const GoalContext = createContext();

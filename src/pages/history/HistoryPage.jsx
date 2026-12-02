@@ -17,7 +17,7 @@ import { useState, useMemo, useContext } from "react";
 import { activities } from "../../constant/activities";
 import { calculateStreak } from "../../utils/formatters";
 import { getPersonalRecords } from "../../utils/records";
-import { StatsEntity } from "../../mocks/StatsEntity";
+import { StatsEntity } from "../../mocks/StatsData";
 import { getChartDataByType } from "../../utils/chartAdapters";
 import { secondsToHours } from "../../utils/formatters";
 import { workoutContext } from "../../context/WorkoutContext";

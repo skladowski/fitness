@@ -4,7 +4,7 @@ import { NutritionCard } from "../../components/Nutrition/NutritionCard.jsx";
 import { Header } from "../../components/Header/Header.jsx";
 import { DefaultHeaderActions } from "../../components/Header/DefaultHeaderActions.jsx";
 import { getDisplayDate } from "../../utils/formatters.js";
-import { StatsEntity } from "../../mocks/StatsEntity.jsx";
+import { StatsEntity } from "../../mocks/StatsData";
 import { NutritionData } from "../../mocks/NutritionData.jsx";
 import { workoutContext } from "../../context/WorkoutContext.jsx";
 import { useContext } from "react";

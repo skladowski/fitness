@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { goalContext } from "./goalContext";
+import { GoalContext } from "./GoalContext";
 import { Goals } from "../mocks/GoalsData";
 export function GoalsProvider({ children }) {
   const [goal, setGoal] = useState(
@@ -8,8 +8,8 @@ export function GoalsProvider({ children }) {
       : Goals,
   );
   return (
-    <goalContext.Provider value={{ goal, setGoal }}>
+    <GoalContext.Provider value={{ goal, setGoal }}>
       {children}
-    </goalContext.Provider>
+    </GoalContext.Provider>
   );
 }

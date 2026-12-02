@@ -1,10 +1,10 @@
 import { StatCard } from "./StatCard";
 import { activities } from "../../constant/activities.js";
 import { useContext } from "react";
-import { goalContext } from "../../context/goalContext.jsx";
+import { GoalContext } from "../../context/GoalContext";
 
 export function StatsGrid({ stats }) {
-  const { goal } = useContext(goalContext);
+  const { goal } = useContext(GoalContext);
   return (
     <div className="stats-grid">
       {stats?.map((item) => {

@@ -4,7 +4,7 @@ import { Route, Routes, Navigate } from "react-router-dom";
 import { Sidebar } from "./components/Sidebar/Sidebar";
 import { HistoryPage } from "./pages/history/HistoryPage";
 import { GoalsPage } from "./pages/goal/GoalsPage";
-import { GoalsProvider } from "./context/goalsProvider";
+import { GoalsProvider } from "./context/GoalsProvider";
 import { ProfileEditPage } from "./pages/profile/ProfileEditPage";
 import { ProfilePage } from "./pages/profile/ProfilePage";
 import { ProfileProvider } from "./context/ProfileProvider";

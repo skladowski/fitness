@@ -1,14 +1,17 @@
 import { workoutContext } from "./WorkoutContext";
-import { useState } from "react";
-import { WorkoutsData } from "../mocks/WorkoutsData";
+import { ReactNode, useState } from "react";
+import { WorkoutsData, WorkoutDayEntity } from "../mocks/WorkoutsData";
+import { WorkoutEntity } from "../types/workout";
 
-export function WorkoutProvider({ children }) {
-  const [workoutHistory, setWorkoutHistory] = useState(() => {
-    const saved = localStorage.getItem("workout");
-    return saved ? JSON.parse(saved) : WorkoutsData;
-  });
+export function WorkoutProvider({ children }: { children: ReactNode }) {
+  const [workoutHistory, setWorkoutHistory] = useState<WorkoutDayEntity[]>(
+    () => {
+      const saved = localStorage.getItem("workout");
+      return saved ? JSON.parse(saved) : WorkoutsData;
+    },
+  );
 
-  function addWorkout(newWorkout) {
+  function addWorkout(newWorkout: WorkoutEntity) {
     const today = new Date().toISOString().slice(0, 10);
     const todaysWorkout = workoutHistory.find((day) => {
       return day.date === today;

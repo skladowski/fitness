@@ -1,5 +1,5 @@
 import { WorkoutEntity } from "../types/workout";
-type WorkoutDayEntity = {
+export type WorkoutDayEntity = {
   date: string;
   workouts: WorkoutEntity[];
 };

@@ -1,6 +1,13 @@
-import { useState } from "react";
 import "./Header.css";
-export function GoalsHeaderActions({ handleSave, handleReset }) {
+import { useState } from "react";
+
+export function ProfileEditHeaderActions({
+  handleSave,
+  handleReset,
+}: {
+  handleSave: () => void;
+  handleReset: () => void;
+}) {
   const [isSaved, setIsSaved] = useState(false);
 
   function handleSaveClick() {
@@ -57,7 +64,7 @@ export function GoalsHeaderActions({ handleSave, handleReset }) {
             <polyline points="7 3 7 8 15 8" />
           </svg>
         )}
-        {` ${isSaved ? "Цели сохранены" : "Сохранить цели"}`}
+        {` ${isSaved ? "Профиль сохранён" : "Сохранить профиль"}`}
       </button>
     </div>
   );

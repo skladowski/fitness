@@ -1,4 +1,6 @@
 import "./StatCard.css";
+import { ActivityType } from "../../types/activity";
+import { ReactNode } from "react";
 export function StatCard({
   icon,
   value,
@@ -6,14 +8,25 @@ export function StatCard({
   unit,
   statProgress,
   widthPercent,
-  //meta,
   goalText,
   trendText,
   type,
   variant,
+}: {
+  icon: ReactNode;
+  value: string | number;
+  label: string;
+  unit?: string;
+  statProgress?: number;
+  widthPercent?: number;
+  goalText?: string;
+  trendText: string;
+  type: ActivityType;
+  variant?: "horizontal";
 }) {
+  const progress = statProgress ?? 0;
   const statusClass =
-    statProgress > 0 ? "positive" : statProgress < 0 ? "negative" : "neutral";
+    progress > 0 ? "positive" : progress < 0 ? "negative" : "neutral";
 
   return (
     <div

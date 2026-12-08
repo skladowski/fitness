@@ -2,12 +2,17 @@ import { StatCard } from "./StatCard";
 import { activities } from "../../constant/activities.js";
 import { useContext } from "react";
 import { GoalContext } from "../../context/GoalContext";
+import { StatsEntity } from "../../types/stats";
+import { GoalType } from "../../types/goal";
+type GoalStat = StatsEntity & { type: GoalType };
 
-export function StatsGrid({ stats }) {
-  const { goal } = useContext(GoalContext);
+export function StatsGrid({ stats }: { stats: GoalStat[] }) {
+  const context = useContext(GoalContext);
+  if (!context) return null;
+  const { goal } = context;
   return (
     <div className="stats-grid">
-      {stats?.map((item) => {
+      {stats.map((item) => {
         const config = activities[item.type]; // достаем объект-конфиг
         const mKey = Object.keys(item.metrics)[0]; // достаем имя метрики
         const metricsConfig = config.metrics[mKey]; // достаем метрику из конфига
@@ -16,13 +21,13 @@ export function StatsGrid({ stats }) {
           ? metricsConfig.transform(rawData.current)
           : rawData.current;
         // условие ? значение_если_true : значение_если_false
+        const numericValue = Number(finalValue);
         const widthPercent = goal[item.type]
-          ? Math.min((finalValue / goal[item.type]) * 100, 100) // считаем проценты
+          ? Math.min((numericValue / goal[item.type]) * 100, 100) // считаем проценты
           : 0;
         const realWidthPercent = goal[item.type]
-          ? (finalValue / goal[item.type]) * 100
+          ? (numericValue / goal[item.type]) * 100
           : 0;
-
         const formattedValue = config.showRatio
           ? `${finalValue} / ${goal[item.type]}`
           : finalValue.toLocaleString("ru-RU"); // проверяем нужно ли нам вставлять 45/60, или просто форматировать числа
@@ -38,7 +43,7 @@ export function StatsGrid({ stats }) {
         return (
           <StatCard
             key={item.id}
-            type={item.type ? item.type : ""}
+            type={item.type}
             icon={config.icon}
             label={config.label}
             value={formattedValue}
